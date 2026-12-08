@@ -23,6 +23,12 @@
   },
   "overrides": {
     "tar": "^8.1.5",
-    "readdir-glob": "^4.0.0"
+    "readdir-glob": "^4.0.0",
+    "replace-in-file": {
+      "glob": "^14.0.8"
+    },
+    "flat-cache": {
+      "rimraf": "^6.1.4"
+    }
   }
 }
