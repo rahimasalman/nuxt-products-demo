@@ -1,9 +1,10 @@
 export default defineEventHandler(async (event) => {
 
-	const {code} = event.context.params;
-	const {currencyKey} = useRuntimeConfig();
-	const uri = `https://api.currencyapi.com/v3/latest?apiKey=${currencyKey}&currencies=${code}`;
+	const code = getRouterParam(event, "code");
+	const {currencyKey} = useRuntimeConfig(event);
 
-	const {data} = $fetch(uri);
+	const {data} = await $fetch("https://api.currencyapi.com/v3/latest", {
+		query: {apiKey: currencyKey, currencies: code}
+	});
 	return data;
 });
